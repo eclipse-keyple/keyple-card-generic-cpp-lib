@@ -15,10 +15,11 @@ SET(LIBRARY_NAME keyplecardgenericcpplib)
 
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DKEYPLECARDGENERIC_EXPORT")
 
-INCLUDE("CMakeLists.txt.keypop-card")
-INCLUDE("CMakeLists.txt.keypop-genericcard")
-INCLUDE("CMakeLists.txt.keyple-service-resource")
-INCLUDE("CMakeLists.txt.keyple-util")
+# Dependencies are supplied by Conan (requires) via CMakeDeps
+FIND_PACKAGE(keypop-card-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-genericcard-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keyple-service-resource-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-util-cpp-lib REQUIRED CONFIG)
 
 ADD_LIBRARY(
 
@@ -65,4 +66,20 @@ ADD_LIBRARY(
     ALIAS
 
     ${LIBRARY_NAME}
+)
+
+INSTALL(
+
+    TARGETS ${LIBRARY_NAME}
+
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+    RUNTIME DESTINATION bin
+)
+
+INSTALL(
+
+    DIRECTORY ${PROJECT_SOURCE_DIR}/include/
+
+    DESTINATION include
 )
